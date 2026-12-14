@@ -10,6 +10,3 @@ minimumReleaseAge: 240
 minimumReleaseAgeExclude:
   - next
   - "@next/*"
-  # es-module-lexer 3.0.6 was published ~3h before the 2026-12-14
-  # update (inside the 4h window); remove once older.
-  - "es-module-lexer@3.0.6"
