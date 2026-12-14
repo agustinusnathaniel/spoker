@@ -80,14 +80,14 @@
     "typescript": "^7.0.2",
     "ultracite": "8.3.2"
   },
-  "packageManager": "pnpm@12.4.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": "^24.22.x"
+    "node": "^26.15.x"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^24.22.2",
+      "version": "^26.15.0",
       "onFail": "download"
     }
   },
