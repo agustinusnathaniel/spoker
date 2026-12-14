@@ -1,4 +1,5 @@
-import { type Auth, getAuth } from 'firebase/auth';
+import type { Auth } from 'firebase/auth';
+import { getAuth } from 'firebase/auth';
 
 import { fbase } from '~/lib/services/firebase/client';
 

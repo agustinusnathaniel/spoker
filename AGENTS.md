@@ -1,11 +1,11 @@
 # AI Agent Guidance
 
 <!-- BEGIN:nextjs-agent-rules -->
- 
+
 # Next.js: ALWAYS read docs before coding
- 
+
 Before any Next.js work, find and read the relevant doc in `node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
- 
+
 <!-- END:nextjs-agent-rules -->
 
 <!-- BEGIN:chakra-ui-agent-rules -->
@@ -42,6 +42,7 @@ Firebase Change → onValue Listener → Zustand Store → React Re-render
 **Purpose**: Firebase operations layer. All database reads/writes go through here.
 
 **Structure**:
+
 - `auth/`: Authentication operations (login, logout, email verification)
 - `room/`: Room CRUD and state updates
   - `create/`: Room creation
@@ -50,6 +51,7 @@ Firebase Change → onValue Listener → Zustand Store → React Re-render
   - `update/`: All room mutations (votes, tasks, config, etc.)
 
 **Invariants**:
+
 - Functions are **pure** (no side effects beyond Firebase)
 - Functions return Promises
 - Functions handle their own error cases (throw or return error states)
@@ -58,6 +60,7 @@ Firebase Change → onValue Listener → Zustand Store → React Re-render
 **Safe to modify**: ✅ Yes, but ensure Firebase rules are updated accordingly
 
 **Risky changes**:
+
 - Modifying data structures without updating `src/lib/types/raw-db.ts`
 - Changing function signatures without updating callers
 - Removing error handling
@@ -67,10 +70,12 @@ Firebase Change → onValue Listener → Zustand Store → React Re-render
 **Purpose**: Client-side state management using Zustand.
 
 **Files**:
+
 - `auth.ts`: Current user and display name
 - `room.ts`: Room state (data, users, voting state, loading)
 
 **Pattern**:
+
 ```typescript
 // State selectors (read-only)
 useRoomStoreState() → { roomData, users, showVote, ... }
@@ -80,6 +85,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 ```
 
 **Invariants**:
+
 - Stores use `useShallow` to prevent unnecessary re-renders
 - State is **derived from Firebase**, not the source of truth
 - Never mutate store state directly; use setter functions
@@ -87,6 +93,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Safe to modify**: ⚠️ Caution—changes affect all components using the store
 
 **Risky changes**:
+
 - Changing state shape without updating all consumers
 - Removing `useShallow` optimizations
 - Adding synchronous state that should come from Firebase
@@ -96,6 +103,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Purpose**: Page-level components (not Next.js routes, but logical page components).
 
 **Structure**:
+
 - `hall/`: Room creation and joining interface
 - `room/`: Main voting interface
   - `components/`: Room-specific UI components
@@ -103,10 +111,12 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 - `home/`: Landing page
 
 **Key hooks**:
+
 - `use-room-listener.ts`: Sets up Firebase listener for room data, handles disconnects
 - `use-vote-listener.ts`: Sets up listener for vote state changes
 
 **Invariants**:
+
 - Page components are **presentational**; business logic in services
 - Hooks manage Firebase subscriptions and cleanup
 - Components read from stores, call services for mutations
@@ -114,6 +124,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Safe to modify**: ✅ Yes, but understand real-time implications
 
 **Risky changes**:
+
 - Removing Firebase listener cleanup (memory leaks)
 - Modifying vote reveal logic without understanding `checkAllParticipantVoted`
 - Changing role-based UI without updating permission checks
@@ -127,6 +138,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Safe to modify**: ✅ Generally safe
 
 **Risky changes**:
+
 - Changing component APIs without updating all usages
 - Adding Firebase operations directly (should go through services)
 
@@ -135,6 +147,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Purpose**: Configuration constants and route definitions.
 
 **Key files**:
+
 - `routes/public.ts`: Public routes (no auth required)
 - `routes/private.ts`: Private routes (auth required)
 - `routes/restricted.ts`: Restricted routes (logged-out only)
@@ -148,17 +161,20 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Purpose**: TypeScript type definitions.
 
 **Key files**:
+
 - `raw-db.ts`: Firebase database structure (`RoomInstance`, `Task`, `User`)
 - `room.ts`: Room-related types (`RoomUser`, `pointOptions`)
 - `user.ts`: User types (`RoleType`, `User`)
 
 **Invariants**:
+
 - Types must match Firebase data structure
 - Types are used for validation (Zod schemas in `models/`)
 
 **Safe to modify**: ⚠️ Changes must be reflected in Firebase rules and data
 
 **Risky changes**:
+
 - Changing `RoomInstance` structure without migration plan
 - Modifying `RoleType` enum (affects role checks throughout codebase)
 
@@ -167,17 +183,20 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Purpose**: Application layout and routing logic.
 
 **Key components**:
+
 - `route-wrapper/`: Handles route protection and email verification
 - `auth/`: Authentication UI (login, register, password reset)
 - `header/`, `footer/`: Site-wide UI
 
 **Invariants**:
+
 - `RouteWrapper` enforces email verification for private routes
 - Auth state drives route access decisions
 
 **Safe to modify**: ⚠️ Route protection logic is critical
 
 **Risky changes**:
+
 - Modifying route protection without understanding auth flow
 - Changing email verification requirements
 
@@ -264,6 +283,7 @@ export const updateSomething = async (roomId: string, data: DataType) => {
 ```
 
 **Key points**:
+
 - Use `child()` to build paths
 - Use appropriate Firebase method (`get`, `set`, `update`, `push`)
 - Handle errors (currently many don't, but they should)
@@ -276,21 +296,19 @@ import { useEffect } from 'react';
 
 export const useDataListener = (roomId: string) => {
   useEffect(() => {
-    const unsubscribe = onValue(
-      child(roomsData, roomId),
-      (snap) => {
-        if (snap.exists()) {
-          setData(snap.val());
-        }
+    const unsubscribe = onValue(child(roomsData, roomId), (snap) => {
+      if (snap.exists()) {
+        setData(snap.val());
       }
-    );
-    
+    });
+
     return () => unsubscribe(); // Cleanup
   }, [roomId]);
 };
 ```
 
 **Key points**:
+
 - Always return cleanup function
 - Check `snap.exists()` before using data
 - Handle missing data gracefully
@@ -306,6 +324,7 @@ const { setRoomData, setUsers } = useRoomStoreAction();
 ```
 
 **Key points**:
+
 - Separate read and write selectors
 - Use `useShallow` internally to prevent re-renders
 - Never mutate state directly
@@ -332,9 +351,10 @@ const { setRoomData, setUsers } = useRoomStoreAction();
 ### 1. Firebase Path Construction
 
 **Problem**: Hardcoded paths in multiple places
+
 ```typescript
 // ❌ Bad: Hardcoded path
-child(roomsData, `${roomId}/users/${uid}`)
+child(roomsData, `${roomId}/users/${uid}`);
 
 // ✅ Better: Centralize path building (not currently done, but should be)
 ```
@@ -344,6 +364,7 @@ child(roomsData, `${roomId}/users/${uid}`)
 ### 2. Role Checks
 
 **Problem**: Role checks scattered throughout codebase
+
 ```typescript
 // Found in multiple components
 if (isOwner) { ... }
@@ -355,12 +376,14 @@ if (isParticipant) { ... }
 ### 3. Vote Reveal Logic
 
 **Problem**: Complex condition in `checkAllParticipantVoted()`
+
 ```typescript
 // This logic is critical and non-obvious
-users.filter(u => u.role === RoleType.participant)
-  .every(u => (u.point ?? -1) >= 0) &&
-users.length > 1 &&
-!users.every(u => u.role === RoleType.owner);
+users
+  .filter((u) => u.role === RoleType.participant)
+  .every((u) => (u.point ?? -1) >= 0) &&
+  users.length > 1 &&
+  !users.every((u) => u.role === RoleType.owner);
 ```
 
 **Agent guidance**: Do not modify this without understanding the business rule. Test with edge cases (all owners, single participant, etc.).
@@ -368,6 +391,7 @@ users.length > 1 &&
 ### 4. Type Safety
 
 **Problem**: Some Firebase operations use `any` or loose types
+
 ```typescript
 // Some places don't validate Firebase data shape
 const data = snap.val(); // Could be anything
@@ -378,6 +402,7 @@ const data = snap.val(); // Could be anything
 ### 5. Concurrent Updates
 
 **Problem**: No transaction support for multi-path updates
+
 ```typescript
 // Finish vote does multiple writes sequentially
 await updateRoomTask(...);
@@ -539,8 +564,6 @@ import vX.Y.Z from './vX.Y.Z.mdx';
 - "Switching to dark mode now applies immediately, no more white blink"
 - "Sign-in dialog now includes a quick link back to the home page"
 
-
-
 # Ultracite Code Standards
 
 This project uses **Ultracite**, a zero-config preset that enforces strict code quality standards through automated formatting and linting.
@@ -631,14 +654,17 @@ Write code that is **accessible, performant, type-safe, and maintainable**. Focu
 ### Framework-Specific Guidance
 
 **Next.js:**
+
 - Use Next.js `<Image>` component for images
 - Use `next/head` or App Router metadata API for head elements
 - Use Server Components for async data fetching instead of async Client Components
 
 **React 19+:**
+
 - Use ref as a prop instead of `React.forwardRef`
 
 **Solid/Svelte/Vue/Qwik:**
+
 - Use `class` and `for` attributes (not `className` or `htmlFor`)
 
 ---
