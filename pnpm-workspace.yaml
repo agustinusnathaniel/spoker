@@ -3,6 +3,13 @@ allowBuilds:
   "@sentry/cli": true
   protobufjs: false
   sharp: true
+# 4-hour minimum release age (minutes): freshness guard against
+# compromised fresh publishes, without the one-day default blocking
+# deliberate same-day updates.
+minimumReleaseAge: 240
 minimumReleaseAgeExclude:
   - next
   - "@next/*"
+  # es-module-lexer 3.0.6 was published ~3h before the 2026-12-14
+  # update (inside the 4h window); remove once older.
+  - "es-module-lexer@3.0.6"

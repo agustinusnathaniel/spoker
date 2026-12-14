@@ -21,11 +21,11 @@ A room is a collaborative space where users estimate tasks. Each room has:
 
 Three distinct roles with different capabilities:
 
-| Role | Can Vote | Can Reveal Votes | Can Configure | Can Finish Vote | Can Manage Tasks |
-|------|----------|------------------|---------------|-----------------|------------------|
-| Owner | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Participant | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Observant | ❌ | ✅ | ✅ (hide label only) | ❌ | ❌ |
+| Role        | Can Vote | Can Reveal Votes | Can Configure        | Can Finish Vote | Can Manage Tasks |
+| ----------- | -------- | ---------------- | -------------------- | --------------- | ---------------- |
+| Owner       | ✅       | ✅               | ✅                   | ✅              | ✅               |
+| Participant | ✅       | ❌               | ❌                   | ❌              | ❌               |
+| Observant   | ❌       | ✅               | ✅ (hide label only) | ❌              | ❌               |
 
 ### Task Lifecycle
 
@@ -165,13 +165,13 @@ sequenceDiagram
 
 ### Technical Constraints
 
-1. **Firebase Realtime Database**: 
+1. **Firebase Realtime Database**:
    - No native transactions for multi-path updates
    - Write operations are eventually consistent
    - Maximum depth: 32 levels
    - Maximum data size per write: 256 MB
 
-2. **Client-side only**: 
+2. **Client-side only**:
    - No server-side validation (relies on Firebase rules)
    - Password verification happens client-side (not secure for sensitive data)
    - No rate limiting or abuse prevention
@@ -268,7 +268,15 @@ interface RoomInstance {
   };
   config: {
     isFreezeAfterVote: boolean;
-    hideLabel?: 'monkey' | 'chicken' | 'cow' | 'fish' | 'money' | 'cloud' | 'shrimp' | 'think';
+    hideLabel?:
+      | 'monkey'
+      | 'chicken'
+      | 'cow'
+      | 'fish'
+      | 'money'
+      | 'cloud'
+      | 'shrimp'
+      | 'think';
   };
 }
 ```
@@ -279,7 +287,7 @@ interface RoomInstance {
 interface User {
   name: string;
   role: 'owner' | 'participant' | 'observant';
-  point?: number;  // -1 to 101, or null/undefined
+  point?: number; // -1 to 101, or null/undefined
   isConnected: boolean;
 }
 ```
@@ -291,10 +299,10 @@ interface Task {
   id: string;
   name: string;
   description?: string;
-  estimation?: number;  // Final estimate after vote completion
+  estimation?: number; // Final estimate after vote completion
   lastVoted?: {
     name: string;
-    time: string;  // ISO timestamp
+    time: string; // ISO timestamp
   } | null;
   pointEntries?: Array<{
     name: string;
@@ -308,33 +316,39 @@ interface Task {
 ### Firebase Service Functions
 
 #### Room Operations
+
 - `createRoom(roomInstance)`: Create new room
 - `getRoom(roomId)`: Fetch room data
 - `joinRoom(roomId, role)`: Join room with role
 - `rejoinRoom(roomId, role)`: Rejoin after disconnect
 
 #### Vote Operations
+
 - `updatePoint({ roomId, uid, point })`: Submit or update vote
 - `clearPoints(roomId)`: Clear all user points
 - `submitVote({ roomId, task, entries, estimate, queue, completed })`: Finish vote and move to next task
 
 #### Task Operations
+
 - `updateRoomTask(roomId, task)`: Update current task
 - `rewriteQueue(roomId, queue)`: Replace entire queue
 - `rewriteCompleted(roomId, completed)`: Replace completed array
 - Queue operations: `addToQueue`, `removeFromQueue`, `editQueueItem`, `swapQueueItems`
 
 #### Configuration
+
 - `updateConfig(roomId, config)`: Update room configuration
 - `disconnectUser(roomId, uid)`: Mark user as disconnected
 
 ### Store Hooks
 
 #### Room Store
+
 - `useRoomStoreState()`: Read room state (isBusy, showVote, roomData, users, inRoom)
 - `useRoomStoreAction()`: Room state setters
 
 #### Auth Store
+
 - `useAuthStoreState()`: Read auth state (currentUser, displayName)
 - `useAuthStoreAction()`: Auth state setters
 
@@ -367,4 +381,3 @@ While not current goals, these areas may be considered for future development:
 4. **Room templates**: Pre-configured rooms with common point scales
 5. **Export functionality**: Export completed tasks to CSV/JSON
 6. **Room archiving**: Archive old rooms instead of permanent deletion
-
