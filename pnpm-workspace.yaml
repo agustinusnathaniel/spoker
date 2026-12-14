@@ -3,38 +3,13 @@ allowBuilds:
   "@sentry/cli": true
   protobufjs: false
   sharp: true
+# 4-hour minimum release age (minutes): freshness guard against
+# compromised fresh publishes, without the one-day default blocking
+# deliberate same-day updates.
+minimumReleaseAge: 240
 minimumReleaseAgeExclude:
   - next
   - "@next/*"
-  # Published less than the one-day cutoff when the 2026-12-14 update landed; remove once older.
-  - "@hookform/resolvers@7.0.16"
-  - "rollup@4.71.0"
-  - "@rollup/rollup-android-arm64@4.71.0"
-  - "@rollup/rollup-android-arm-eabi@4.71.0"
-  - "@rollup/rollup-android-x64@4.71.0"
-  - "@rollup/rollup-darwin-arm64@4.71.0"
-  - "@rollup/rollup-darwin-x64@4.71.0"
-  - "@rollup/rollup-freebsd-arm64@4.71.0"
-  - "@rollup/rollup-freebsd-x64@4.71.0"
-  - "@rollup/rollup-linux-arm64-gnu@4.71.0"
-  - "@rollup/rollup-linux-arm64-musl@4.71.0"
-  - "@rollup/rollup-linux-arm-gnueabihf@4.71.0"
-  - "@rollup/rollup-linux-arm-musleabihf@4.71.0"
-  - "@rollup/rollup-linux-loong64-gnu@4.71.0"
-  - "@rollup/rollup-linux-loong64-musl@4.71.0"
-  - "@rollup/rollup-linux-ppc64-gnu@4.71.0"
-  - "@rollup/rollup-linux-ppc64-musl@4.71.0"
-  - "@rollup/rollup-linux-riscv64-gnu@4.71.0"
-  - "@rollup/rollup-linux-riscv64-musl@4.71.0"
-  - "@rollup/rollup-linux-s390x-gnu@4.71.0"
-  - "@rollup/rollup-linux-x64-gnu@4.71.0"
-  - "@rollup/rollup-linux-x64-musl@4.71.0"
-  - "@rollup/rollup-openbsd-x64@4.71.0"
-  - "@rollup/rollup-openharmony-arm64@4.71.0"
-  - "@rollup/rollup-win32-arm64-msvc@4.71.0"
-  - "@rollup/rollup-win32-ia32-msvc@4.71.0"
-  - "@rollup/rollup-win32-x64-gnu@4.71.0"
-  - "@rollup/rollup-win32-x64-msvc@4.71.0"
-  - "knip@6.56.0"
-  - "prettier@3.10.3"
+  # es-module-lexer 3.0.6 was published ~3h before the 2026-12-14
+  # update (inside the 4h window); remove once older.
   - "es-module-lexer@3.0.6"
