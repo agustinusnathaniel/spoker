@@ -3,9 +3,12 @@ import { useShallow } from 'zustand/shallow';
 
 import type { RoomInstance } from '~/lib/types/raw-db';
 import type { RoomUser } from '~/lib/types/room';
+import {
+  checkAllParticipantVoted,
+  connectedUsers,
+} from '~/lib/utils/room-utils';
 
 interface RoomState {
-  inRoom: boolean;
   isBusy: boolean;
   roomData?: RoomInstance;
   showVote: boolean;
@@ -13,31 +16,36 @@ interface RoomState {
 }
 
 interface RoomSetStateAction {
-  setInRoom: (inRoom: boolean) => void;
-  setIsBusy: (isBusy: boolean) => void;
+  resetRoom: () => void;
   setRoomData: (roomData: RoomInstance) => void;
-  setShowVote: (showVote: boolean) => void;
-  setUsers: (users: Array<RoomUser>) => void;
 }
 
 type RoomStore = RoomState & RoomSetStateAction;
 
-export const useRoomStore = create<RoomStore>()((set) => ({
-  inRoom: true,
+const initialState: RoomState = {
   isBusy: true,
-  setInRoom: (inRoom) => set({ inRoom }),
-  setIsBusy: (isBusy) => set({ isBusy }),
-  setRoomData: (roomData) => set({ roomData }),
-  setShowVote: (showVote) => set({ showVote }),
-  setUsers: (users) => set({ users }),
+  roomData: undefined,
   showVote: false,
   users: [],
+};
+
+export const useRoomStore = create<RoomStore>()((set) => ({
+  ...initialState,
+  resetRoom: () => set(initialState),
+  setRoomData: (roomData) => {
+    const users = connectedUsers(roomData.users ?? {});
+    set({
+      isBusy: false,
+      roomData,
+      showVote: checkAllParticipantVoted(users),
+      users,
+    });
+  },
 }));
 
 export const useRoomStoreState = (): RoomState =>
   useRoomStore(
-    useShallow(({ roomData, isBusy, showVote, users, inRoom }) => ({
-      inRoom,
+    useShallow(({ roomData, isBusy, showVote, users }) => ({
       isBusy,
       roomData,
       showVote,
@@ -47,13 +55,8 @@ export const useRoomStoreState = (): RoomState =>
 
 export const useRoomStoreAction = (): RoomSetStateAction =>
   useRoomStore(
-    useShallow(
-      ({ setIsBusy, setShowVote, setRoomData, setUsers, setInRoom }) => ({
-        setInRoom,
-        setIsBusy,
-        setRoomData,
-        setShowVote,
-        setUsers,
-      })
-    )
+    useShallow(({ resetRoom, setRoomData }) => ({
+      resetRoom,
+      setRoomData,
+    }))
   );

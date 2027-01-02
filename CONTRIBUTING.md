@@ -174,7 +174,7 @@ export type MyUnion = 'option1' | 'option2';
 
 ## Testing Expectations
 
-Currently, the project does not have automated tests. When making changes:
+Run the automated tests with `pnpm test` (Vitest). They sit next to the code they cover as `*.test.ts(x)` and also run before every push. Coverage is still small, so when making changes also check:
 
 1. **Manual testing**: Test your changes in a real Firebase environment
 2. **Real-time sync**: Verify changes work correctly with multiple users
