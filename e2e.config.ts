@@ -36,6 +36,7 @@ export default defineConfig({
             NEXT_PUBLIC_UMAMI_SRC: '',
             NEXT_PUBLIC_UMAMI_WEBSITE_ID: '',
             NEXT_TELEMETRY_DISABLED: '1',
+            SENTRY_AUTH_TOKEN: '',
             SENTRY_DSN: '',
           }),
           executable: 'sh',

@@ -53,11 +53,13 @@ export const firebase = defineService({
       throw new Error('Stop the Firebase emulators that are already running.');
     }
 
-    execFileSync('node', ['tools/generate-rules.ts']);
+    // Sonar flags commands found through PATH. Fine here: this only runs in tests,
+    // with the same PATH that started them.
+    execFileSync('node', ['tools/generate-rules.ts']); // NOSONAR
     mkdirSync('.e2e/logs', { recursive: true });
     const log = openSync('.e2e/logs/firebase.log', 'w');
     const emulators = spawn(
-      'pnpm',
+      'pnpm', // NOSONAR: as above
       [
         'dlx',
         FIREBASE_TOOLS,
