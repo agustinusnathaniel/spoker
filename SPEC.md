@@ -92,7 +92,7 @@ sequenceDiagram
    - If queue is empty, placeholder task is created
    - All user points are cleared
 
-4. **Connection state**: Users are marked `isConnected: false` on disconnect; can rejoin to restore connection
+4. **Connection state**: Users are marked `isConnected: false` when they disconnect or navigate away from the room; returning to the room restores the connection and keeps their role and vote
 
 ### Security Invariants
 
@@ -344,8 +344,8 @@ interface Task {
 
 #### Room Store
 
-- `useRoomStoreState()`: Read room state (isBusy, showVote, roomData, users, inRoom)
-- `useRoomStoreAction()`: Room state setters
+- `useRoomStoreState()`: Read room state (isBusy, showVote, roomData, users)
+- `useRoomStoreAction()`: `setRoomData` (derives users and showVote) and `resetRoom`
 
 #### Auth Store
 

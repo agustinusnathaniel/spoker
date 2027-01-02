@@ -81,7 +81,7 @@ Firebase Change → onValue Listener → Zustand Store → React Re-render
 useRoomStoreState() → { roomData, users, showVote, ... }
 
 // Action selectors (write)
-useRoomStoreAction() → { setRoomData, setUsers, ... }
+useRoomStoreAction() → { setRoomData, resetRoom }
 ```
 
 **Invariants**:
@@ -126,6 +126,7 @@ useRoomStoreAction() → { setRoomData, setUsers, ... }
 **Risky changes**:
 
 - Removing Firebase listener cleanup (memory leaks)
+- Relying on unmount when leaving a page (Next.js hides recent routes with `<Activity>`: effects clean up and re-run, refs and state survive)
 - Modifying vote reveal logic without understanding `checkAllParticipantVoted`
 - Changing role-based UI without updating permission checks
 
@@ -320,7 +321,7 @@ export const useDataListener = (roomId: string) => {
 const { roomData, users } = useRoomStoreState();
 
 // Write state
-const { setRoomData, setUsers } = useRoomStoreAction();
+const { setRoomData, resetRoom } = useRoomStoreAction();
 ```
 
 **Key points**:
