@@ -67,16 +67,17 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Umami self-hosted analytics */}
+        {/* An empty value must render nothing: an empty string in <head> breaks hydration */}
         {process.env.NEXT_PUBLIC_UMAMI_SRC &&
-          process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
-            <Script
-              async
-              data-domains={process.env.NEXT_PUBLIC_UMAMI_DATA_DOMAIN}
-              data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-              defer
-              src={process.env.NEXT_PUBLIC_UMAMI_SRC}
-            />
-          )}
+        process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ? (
+          <Script
+            async
+            data-domains={process.env.NEXT_PUBLIC_UMAMI_DATA_DOMAIN}
+            data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+            defer
+            src={process.env.NEXT_PUBLIC_UMAMI_SRC}
+          />
+        ) : null}
       </head>
       <body>
         <Provider defaultTheme="system" enableSystem>
