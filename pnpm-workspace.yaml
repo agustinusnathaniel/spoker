@@ -3,6 +3,10 @@ allowBuilds:
   "@sentry/cli": true
   protobufjs: false
   sharp: true
+# 4-hour minimum release age (minutes): freshness guard against
+# compromised fresh publishes, without the one-day default blocking
+# deliberate same-day updates.
+minimumReleaseAge: 240
 minimumReleaseAgeExclude:
   - next
   - "@next/*"

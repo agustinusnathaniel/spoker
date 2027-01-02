@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-import { rules } from '../src/lib/services/firebase/rules';
+import { rules } from '../src/lib/services/firebase/rules.ts';
 
 const content = JSON.stringify(rules, null, 2);
 

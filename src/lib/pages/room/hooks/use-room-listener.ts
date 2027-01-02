@@ -2,128 +2,71 @@
 
 import { child, onDisconnect, onValue } from 'firebase/database';
 import { useParams, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 import { toaster } from '~/lib/components/ui/toaster';
-import { useUserRole } from '~/lib/hooks/use-user-role';
 import { roomsData } from '~/lib/services/firebase/room/common';
 import { rejoinRoom } from '~/lib/services/firebase/room/rejoin';
 import { disconnectUser } from '~/lib/services/firebase/room/update/disconnect-user';
 import { useAuthStoreState } from '~/lib/stores/auth';
-import { useRoomStoreAction, useRoomStoreState } from '~/lib/stores/room';
-import type { RoomUser } from '~/lib/types/room';
-import {
-  checkAllParticipantVoted,
-  connectedUsers,
-} from '~/lib/utils/room-utils';
+import { useRoomStoreAction } from '~/lib/stores/room';
+import type { RoomInstance } from '~/lib/types/raw-db';
 
 export const useRoomListener = () => {
   const router = useRouter();
-
-  const { currentUser } = useAuthStoreState();
-  const { roomData, inRoom } = useRoomStoreState();
-  const { userRole } = useUserRole();
-  const { setIsBusy, setShowVote, setRoomData, setUsers, setInRoom } =
-    useRoomStoreAction();
-
   const params = useParams();
   const id = params?.id as string;
-  const firstRenderRef = useRef(true);
 
-  const handleOnDisconnect = useCallback(() => {
-    if (currentUser?.uid) {
-      onDisconnect(child(roomsData, `${id}/users/${currentUser.uid}`)).update({
-        isConnected: false,
-      });
+  const { currentUser } = useAuthStoreState();
+  const uid = currentUser?.uid;
+  const { resetRoom, setRoomData } = useRoomStoreAction();
+
+  useEffect(() => {
+    if (!uid) {
+      return;
     }
-  }, [currentUser?.uid, id]);
 
-  const getRoomData = useCallback(() => {
-    setInRoom(true);
-    onValue(child(roomsData, id), (snap) => {
-      if (snap.exists()) {
-        setRoomData(snap.val());
-        handleOnDisconnect();
-      } else {
+    const unsubscribe = onValue(child(roomsData, id), (snap) => {
+      if (!snap.exists()) {
         router.push('/');
         toaster.create({
           title: "This room doesn't exist",
           type: 'error',
         });
-      }
-    });
-  }, [handleOnDisconnect, id, router, setInRoom, setRoomData]);
-
-  const removeUserFromRoom = async () => {
-    if (roomData && currentUser && roomData.users?.[currentUser.uid]) {
-      setInRoom(false);
-      await disconnectUser(id, currentUser.uid);
-    }
-  };
-
-  const handleRejoin = useCallback(async () => {
-    await rejoinRoom(id, userRole);
-    setInRoom(true);
-  }, [id, setInRoom, userRole]);
-
-  useEffect(() => {
-    if (firstRenderRef.current) {
-      firstRenderRef.current = false;
-      getRoomData();
-    }
-  }, [getRoomData]);
-
-  useEffect(() => {
-    if (roomData && currentUser && inRoom) {
-      if (roomData.users?.[currentUser.uid]) {
-        setIsBusy(false);
-        const updatedUsers: Array<RoomUser> = connectedUsers(roomData.users);
-        const isAllParticipantVoted = checkAllParticipantVoted(updatedUsers);
-        setShowVote(isAllParticipantVoted);
-        setUsers(updatedUsers);
         return;
       }
 
-      router.push(`/join/${id}`);
-      toaster.create({
-        description:
-          "Either you haven't join the room before or rejoin or disconnected / refreshed the page",
-        duration: 15_000,
-        title: "You haven't pick any role yet",
-        type: 'warning',
+      const roomData: RoomInstance = snap.val();
+      const user = roomData.users?.[uid];
+
+      if (!user) {
+        router.push(`/join/${id}`);
+        toaster.create({
+          description:
+            "Either you haven't join the room before or rejoin or disconnected / refreshed the page",
+          duration: 15_000,
+          title: "You haven't pick any role yet",
+          type: 'warning',
+        });
+        return;
+      }
+
+      setRoomData(roomData);
+      onDisconnect(child(roomsData, `${id}/users/${uid}`)).update({
+        isConnected: false,
       });
-    }
-  }, [
-    roomData,
-    inRoom,
-    currentUser,
-    router,
-    id,
-    setIsBusy,
-    setShowVote,
-    setUsers,
-  ]);
 
-  useEffect(() => {
-    const inRoomDisconnected =
-      roomData &&
-      currentUser &&
-      inRoom &&
-      currentUser &&
-      roomData.users?.[currentUser?.uid] &&
-      !roomData.users?.[currentUser.uid]?.isConnected;
+      if (!user.isConnected) {
+        rejoinRoom(id, user.role);
+      }
+    });
 
-    if (inRoomDisconnected) {
-      handleRejoin();
-    }
-  }, [currentUser, handleRejoin, inRoom, roomData, roomData?.users]);
-
-  // Handle route change - remove user from room when leaving
-  // biome-ignore lint/correctness/useExhaustiveDependencies: cleanup function
-  useEffect(
-    () => () => {
-      removeUserFromRoom();
-    },
-    []
-  );
+    return () => {
+      // Before unsubscribing, so its room read is served from the listener's
+      // cache instead of the network.
+      disconnectUser(id, uid);
+      unsubscribe();
+      resetRoom();
+    };
+  }, [id, resetRoom, router, setRoomData, uid]);
 };

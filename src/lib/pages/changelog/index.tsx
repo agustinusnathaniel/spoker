@@ -5,10 +5,8 @@ import { Badge, Box, Flex, Grid, Heading, Text } from '@chakra-ui/react';
 import { SpokerWrapperGrid } from '~/lib/components/spoker-wrapper-grid';
 import { useColorModeValue } from '~/lib/components/ui/color-mode';
 
-import {
-  type ChangelogEntry,
-  entries,
-} from '../../../../content/changelog/entries';
+import type { ChangelogEntry } from '../../../../content/changelog/entries';
+import { entries } from '../../../../content/changelog/entries';
 
 const TAG_LABELS: Record<ChangelogEntry['tag'], string> = {
   fixed: 'Fixed',

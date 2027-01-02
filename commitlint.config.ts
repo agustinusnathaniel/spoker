@@ -1,5 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import { RuleConfigSeverity, type UserConfig } from '@commitlint/types';
+import type { UserConfig } from '@commitlint/types';
+import { RuleConfigSeverity } from '@commitlint/types';
 
 const commitLintConfiguration: UserConfig = {
   extends: ['@commitlint/config-conventional'],

@@ -1,7 +1,7 @@
 /** @type {import('next-sitemap').IConfig} */
 const NextSitemapConfig = {
   generateRobotsTxt: true,
-  siteUrl: 'https:/spoker.sznm.dev',
+  siteUrl: 'https://spoker.sznm.dev',
 };
 
-module.exports = NextSitemapConfig;
+export default NextSitemapConfig;
