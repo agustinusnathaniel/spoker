@@ -477,6 +477,9 @@ I want to refactor [component/function/module].
 
 ## Testing Recommendations for Agents
 
+- What a person does and sees is tested in the browser: `tests/*.e2e.ts`, run with `pnpm test:e2e`. Read `pnpm exec e2e guide writing-tests` before writing one. Reuse the `ann` and `ben` fixtures in `tests/support/test.ts` and create rooms through `services.firebase`.
+- Plain logic is tested with Vitest in `*.test.ts` next to the code.
+
 When suggesting code changes, consider:
 
 1. **Single user**: Does it work for one user?

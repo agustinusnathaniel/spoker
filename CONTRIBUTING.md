@@ -174,7 +174,7 @@ export type MyUnion = 'option1' | 'option2';
 
 ## Testing Expectations
 
-Run the automated tests with `pnpm test` (Vitest). They sit next to the code they cover as `*.test.ts(x)` and also run before every push. Coverage is still small, so when making changes also check:
+Run the unit tests with `pnpm test` and the end-to-end tests with `pnpm test:e2e` (needs Java 21 or newer; see the README). What a person does and sees belongs in `tests/*.e2e.ts`; plain logic belongs in a `*.test.ts` file next to the code. Coverage is still small, so when making changes also check:
 
 1. **Manual testing**: Test your changes in a real Firebase environment
 2. **Real-time sync**: Verify changes work correctly with multiple users

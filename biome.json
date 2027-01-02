@@ -14,6 +14,7 @@
     "ignoreUnknown": false,
     "includes": [
       "src/**/*",
+      "tests/**/*",
       "*.config.ts",
       "*.{js,ts,json,md}",
       "!turbo",

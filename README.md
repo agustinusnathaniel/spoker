@@ -294,10 +294,12 @@ Votes can be hidden using emoji labels (monkey, chicken, cow, fish, money, cloud
 
 ## Testing
 
-Run the automated tests with `pnpm test` (Vitest). They currently cover entering, leaving and switching rooms; manual testing should cover:
+- `pnpm test`: unit tests (Vitest), next to the code they cover. They also run before every push.
+- `pnpm test:e2e`: end-to-end tests in `tests/` ([e2e](https://e2e.com)). They build the app and drive it in a browser against local Firebase emulators, so they never touch a real project. They need Java 21 or newer, and replace the build in `.next`.
 
-- Room creation and joining
-- Real-time vote synchronization
+Both run on every pull request. The end-to-end tests cover joining, leaving, returning to and switching rooms, and revealing votes. Manual testing should still cover:
+
+- Room creation
 - Role-based permissions
 - Task queue management
 - Email verification flow
