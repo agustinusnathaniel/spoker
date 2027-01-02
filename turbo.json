@@ -23,6 +23,9 @@
       "outputs": [],
       "inputs": ["biome.jsonc", "src/**"]
     },
+    "test": {
+      "outputs": []
+    },
     "type:check": {
       "outputs": ["*.tsbuildinfo"]
     }

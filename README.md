@@ -216,7 +216,7 @@ pnpm start
 ### Code Quality
 
 ```bash
-# Run all checks (linting, type checking)
+# Run all checks (linting, type checking, tests)
 pnpm check:turbo
 
 # Check for unused code
@@ -294,7 +294,7 @@ Votes can be hidden using emoji labels (monkey, chicken, cow, fish, money, cloud
 
 ## Testing
 
-Currently, the project does not include automated tests. Manual testing should cover:
+Run the automated tests with `pnpm test` (Vitest). They currently cover entering, leaving and switching rooms; manual testing should cover:
 
 - Room creation and joining
 - Real-time vote synchronization
