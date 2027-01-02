@@ -14,12 +14,14 @@ Welcome to spoker's contributing guide! We appreciate your intention and time to
 ### Setup
 
 1. Fork and clone the repository:
+
    ```bash
    git clone https://github.com/your-username/spoker.git
    cd spoker
    ```
 
 2. Install dependencies:
+
    ```bash
    pnpm install
    ```
@@ -29,6 +31,7 @@ Welcome to spoker's contributing guide! We appreciate your intention and time to
    - Add your Firebase configuration (see README.md for required variables)
 
 4. Start the development server:
+
    ```bash
    pnpm dev
    ```
@@ -194,6 +197,7 @@ Currently, the project does not have automated tests. When making changes:
 
 1. **Update documentation**: If adding features, update relevant docs
 2. **Run checks**: Ensure all checks pass:
+
    ```bash
    pnpm check:turbo
    ```
@@ -204,18 +208,22 @@ Currently, the project does not have automated tests. When making changes:
 
 ```markdown
 ## Description
+
 Brief description of changes
 
 ## Type of Change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Breaking change
 - [ ] Documentation update
 
 ## Testing
+
 Describe how you tested the changes
 
 ## Checklist
+
 - [ ] Code follows project style guidelines
 - [ ] Self-review completed
 - [ ] Comments added for complex logic

@@ -2,7 +2,7 @@
 
 A real-time planning poker (scrum poker) application for agile teams to estimate story points collaboratively.
 
-<img src="public/chip.svg" width="120" />
+<img src="public/chip.svg" width="120">
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=alert_status)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=bugs)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=code_smells)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=duplicated_lines_density)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=sqale_index)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=security_rating)](https://sonarcloud.io/dashboard?id=sozonome_spoker) [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=sozonome_spoker&metric=vulnerabilities)](https://sonarcloud.io/dashboard?id=sozonome_spoker)
 
@@ -122,15 +122,15 @@ spoker/
 
 ### Core Dependencies
 
-| Package | Purpose | Version |
-|---------|---------|---------|
-| `next` | React framework with SSR/SSG | ^16.1.1 |
-| `react` | UI library | ^19.2.3 |
-| `firebase` | Backend (Auth + Realtime Database) | ^12.7.0 |
-| `@chakra-ui/react` | Component library | ^2.10.9 |
-| `zustand` | State management | ^5.0.9 |
-| `zod` | Runtime type validation | ^4.2.1 |
-| `react-hook-form` | Form handling | ^7.69.0 |
+| Package            | Purpose                            | Version |
+| ------------------ | ---------------------------------- | ------- |
+| `next`             | React framework with SSR/SSG       | ^16.1.1 |
+| `react`            | UI library                         | ^19.2.3 |
+| `firebase`         | Backend (Auth + Realtime Database) | ^12.7.0 |
+| `@chakra-ui/react` | Component library                  | ^2.10.9 |
+| `zustand`          | State management                   | ^5.0.9  |
+| `zod`              | Runtime type validation            | ^4.2.1  |
+| `react-hook-form`  | Form handling                      | ^7.69.0 |
 
 ### Development Tools
 
@@ -317,7 +317,34 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <table>
   <tbody>
     <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://agustinusnathaniel.com/"><img src="https://avatars.githubusercontent.com/u/17046154?v=4?s=72" width="72px;" alt="Agustinus Nathaniel"/><br /><sub><b>Agustinus Nathaniel</b></sub></a><br /><a href="https://github.com/agustinusnathaniel/spoker/commits?author=agustinusnathaniel" title="Code">💻</a> <a href="https://github.com/agustinusnathaniel/spoker/issues?q=author%3Aagustinusnathaniel" title="Bug reports">🐛</a> <a href="#design-agustinusnathaniel" title="Design">🎨</a> <a href="#ideas-agustinusnathaniel" title="Ideas, Planning, & Feedback">🤔</a> <a href="#infra-agustinusnathaniel" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#maintenance-agustinusnathaniel" title="Maintenance">🚧</a></td>
+      <td align="center" valign="top" width="14.28%">
+        <a href="https://agustinusnathaniel.com/"
+          ><img
+            src="https://avatars.githubusercontent.com/u/17046154?v=4?s=72"
+            width="72px;"
+            alt="Agustinus Nathaniel"
+          ><br><sub><b>Agustinus Nathaniel</b></sub></a
+        ><br><a
+          href="https://github.com/agustinusnathaniel/spoker/commits?author=agustinusnathaniel"
+          title="Code"
+          >💻</a
+        >
+        <a
+          href="https://github.com/agustinusnathaniel/spoker/issues?q=author%3Aagustinusnathaniel"
+          title="Bug reports"
+          >🐛</a
+        >
+        <a href="#design-agustinusnathaniel" title="Design">🎨</a>
+        <a href="#ideas-agustinusnathaniel" title="Ideas, Planning, & Feedback"
+          >🤔</a
+        >
+        <a
+          href="#infra-agustinusnathaniel"
+          title="Infrastructure (Hosting, Build-Tools, etc)"
+          >🚇</a
+        >
+        <a href="#maintenance-agustinusnathaniel" title="Maintenance">🚧</a>
+      </td>
     </tr>
   </tbody>
 </table>

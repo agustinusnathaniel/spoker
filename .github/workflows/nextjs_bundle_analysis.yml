@@ -16,13 +16,14 @@ defaults:
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v2
 
       - name: Set up node
         uses: actions/setup-node@v1
         with:
-          node-version: "14.x"
+          node-version: "26.15.0"
 
       - name: Install dependencies
         uses: bahmutov/npm-install@v1

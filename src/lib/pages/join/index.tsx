@@ -40,9 +40,18 @@ export const JoinRoom = () => {
 
   const handleJoin = async () => {
     setIsLoading(true);
-    await joinRoom(id, role).then(() => {
+    try {
+      await joinRoom(id, role);
       router.push(`/room/${id}`);
-    });
+    } catch {
+      toaster.create({
+        description: 'Please check your connection and try again.',
+        title: 'Failed to join room',
+        type: 'error',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -71,8 +80,8 @@ export const JoinRoom = () => {
               gap={2}
               templateColumns={{
                 base: '1fr',
-                sm: 'repeat(2, 1fr)',
                 md: 'repeat(3, 1fr)',
+                sm: 'repeat(2, 1fr)',
               }}
             >
               {roleOptions.map((roleOption) => (
