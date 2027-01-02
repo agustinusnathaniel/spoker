@@ -81,7 +81,7 @@
     "lint-staged": "^17.7.0",
     "next-sitemap": "^4.2.3",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "ultracite": "8.3.2",
     "vitest": "^5.1.2"
   },
