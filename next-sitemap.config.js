@@ -4,4 +4,4 @@ const NextSitemapConfig = {
   siteUrl: 'https:/spoker.sznm.dev',
 };
 
-module.exports = NextSitemapConfig;
+export default NextSitemapConfig;
